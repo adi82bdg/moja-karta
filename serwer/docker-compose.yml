@@ -1,0 +1,44 @@
+# Moja Karta – serwer domowy
+# Synology: Container Manager → Projekt → Utwórz → ścieżka: folder z plikiem server.js
+# (np. /volume1/docker/moja-karta-serwer) → „Utwórz plik docker-compose.yml” → wklej ten plik.
+# Zmień tylko to, co oznaczone ZMIEŃ. Klucz dostępu pojawi się w pliku dane/klucz.txt.
+
+services:
+  moja-karta-serwer:
+    image: node:22-alpine
+    container_name: moja-karta-serwer
+    restart: unless-stopped
+    command: node /app/server.js
+    ports:
+      - "8787:8787"                 # adres dla dodatku: http://ADRES-NAS:8787
+    volumes:
+      - ./server.js:/app/server.js:ro
+      - ./dane:/data                # tu zapisuje się klucz dostępu (klucz.txt)
+      - /var/run/docker.sock:/var/run/docker.sock   # lista kontenerów (i sterowanie, jeśli włączone niżej)
+      - /volume1:/host/volume1:ro   # tylko do odczytu zajętego miejsca; dopisz /volume2 itd., jeśli masz
+    environment:
+      TZ: Europe/Warsaw
+      NAZWA: "Mój NAS"                          # ZMIEŃ: nazwa w widżecie
+      VOLUMES: "volume1=/host/volume1"          # dyski do pokazania: nazwa=ścieżka; kolejne po średniku
+
+      # 2. Przyciski uruchom / zatrzymaj / restart przy kontenerach (tak / nie)
+      DOCKER_CONTROL: "tak"
+
+      # 3. Usługi do sprawdzania – jedna w linii: Nazwa=adres  (ZMIEŃ na swoje)
+      SERVICES: |
+        DSM=https://192.168.1.10:5001
+        Router=http://192.168.1.1
+
+      # 1b. Dane z DSM: model, temperatura, stan dysków. Synology wymaga do tego konta
+      #     z uprawnieniami administratora i bez weryfikacji dwuetapowej. Możesz pominąć –
+      #     procesor, pamięć i zajęte miejsce działają bez tego.
+      # DSM_URL: "https://192.168.1.10:5001"
+      # DSM_USER: "mojakarta"
+      # DSM_PASS: "hasło"
+
+      # 4. Pobieranie: Download Station (używa DSM_URL/DSM_USER/DSM_PASS powyżej;
+      #    wystarczy zwykłe konto z dostępem do Download Station) albo qBittorrent:
+      # QBIT_URL: "http://192.168.1.10:8080"
+      # QBIT_USER: "admin"
+      # QBIT_PASS: "hasło"
+      # DOWNLOADS: "ds"                         # ds = Download Station, qbit = qBittorrent (gdy masz oba)

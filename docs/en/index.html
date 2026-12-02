@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moja Karta – a start page with tiles for Chrome, Edge, Opera and Firefox</title>
+<meta name="description" content="A free new tab with tiles of your favourite sites: groups, folders, high-quality logos, weather, notes, exchange rates and Google Drive backup. No ads.">
+<link rel="icon" href="../img/ikona.png">
+<link rel="alternate" hreflang="pl" href="../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="bar" aria-label="Page sections">
+  <a href="#" class="here">Moja Karta</a>
+  <a href="#look">Look</a>
+  <a href="#features">Features</a>
+  <a href="#install">Install</a>
+  <a href="#support">Support</a>
+  <a href="../" class="lang" hreflang="pl" lang="pl">Polski</a>
+</nav>
+
+<main>
+  <header class="hero">
+    <h1>Moja Karta</h1>
+    <p class="date">A new tab with tiles of your favourite sites. Free, with no ads.</p>
+
+    <div class="dials" aria-label="Download Moja Karta">
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-chrome.zip" style="--c:#6ea4ff">
+        <span class="name">Chrome</span><span class="thumb"><span class="glyph" aria-hidden="true">C</span><span class="get">Download .zip</span></span></a>
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-edge.zip" style="--c:#43c6b4">
+        <span class="name">Edge</span><span class="thumb"><span class="glyph" aria-hidden="true">E</span><span class="get">Download .zip</span></span></a>
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-opera.zip" style="--c:#ff6b6b">
+        <span class="name">Opera</span><span class="thumb"><span class="glyph" aria-hidden="true">O</span><span class="get">Download .zip</span></span></a>
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-firefox.zip" style="--c:#ff9a4d">
+        <span class="name">Firefox</span><span class="thumb"><span class="glyph" aria-hidden="true">F</span><span class="get">Download .zip</span></span></a>
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta">
+        <span class="name">Source code</span><span class="thumb"><span class="glyph" aria-hidden="true">{ }</span><span class="get">GitHub</span></span></a>
+    </div>
+    <p class="note"><span id="ver"></span><span id="dl"></span>Installing takes a minute – <a href="#install">see the steps below</a>. All versions: <a href="https://github.com/adi82bdg/moja-karta/releases">releases on GitHub</a>.</p>
+  </header>
+
+  <section class="block" id="look">
+    <h2>What it looks like</h2>
+    <p class="intro">Two layouts: modern with large tiles, or classic with names above the tiles and wooden boards behind them – familiar to anyone who used FVD Speed Dial.</p>
+    <div class="shots">
+      <figure><img src="../img/start.jpg" alt="Moja Karta in the modern layout: clock, search bar and site tiles in groups" width="1280" height="800" loading="lazy">
+        <figcaption>Modern layout with groups, clock and search.</figcaption></figure>
+      <div class="side">
+        <figure><img src="../img/klasyczny.jpg" alt="Classic layout: names above tiles, thin frames, dark wood" width="1280" height="800" loading="lazy">
+          <figcaption>Classic layout.</figcaption></figure>
+        <figure><img src="../img/widzety.jpg" alt="Weather with an hourly forecast, exchange rates and a countdown" width="1280" height="786" loading="lazy">
+          <figcaption>Weather, exchange rates and countdown.</figcaption></figure>
+      </div>
+    </div>
+    <p class="intro after">The screenshots show the Polish interface; the extension switches to English automatically when your browser is in English.</p>
+  </section>
+
+  <section class="block" id="features">
+    <h2>What it does</h2>
+    <p class="intro">Everything is free. Turn each feature on or off in the settings.</p>
+    <div class="features">
+      <div>
+        <h3>Tiles and order</h3>
+        <ul>
+          <li><b>Groups and folders</b> – drag a tile onto another to make a folder.</li>
+          <li><b>Drag links</b> from another tab, your bookmarks or the desktop.</li>
+          <li><b>Trash</b> – deleted tiles can be restored for 30 days.</li>
+          <li><b>Import</b> from bookmarks, FVD Speed Dial and backups.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Look</h3>
+        <ul>
+          <li><b>High-quality logos</b>, a site preview or your own image.</li>
+          <li><b>Backgrounds</b>: gradient, photo, wallpaper of the day, one per group.</li>
+          <li><b>Animated background</b>: snow, stars, rain, fireflies.</li>
+          <li><b>Ready-made themes</b> and tile hover effects.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Widgets</h3>
+        <ul>
+          <li><b>Weather</b> with a rain alert.</li>
+          <li><b>Notepad and to-do list</b> in a side panel.</li>
+          <li><b>Exchange rates</b> from the National Bank of Poland.</li>
+          <li><b>Countdown</b> to holidays, birthdays and more.</li>
+          <li><b>RSS news</b> and notification counters.</li>
+          <li><b>My server</b>: NAS status, Docker containers and downloads – <a href="https://github.com/adi82bdg/moja-karta/tree/main/serwer#readme">home server</a>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Your data</h3>
+        <ul>
+          <li><b>Sync</b> through your Google account in the browser.</li>
+          <li><b>Backups</b> to Downloads or Google Drive.</li>
+          <li><b>PIN</b> for private groups and incognito tiles.</li>
+          <li><b>In English and Polish</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="install">
+    <h2>Installing</h2>
+    <p class="intro">Until Moja Karta is in the add-on stores, you install it from the downloaded file.</p>
+    <div class="steps">
+      <ol>
+        <li>Download the file for your browser (the tiles at the top of the page) and unzip it to a folder.</li>
+        <li>Type <code>chrome://extensions</code>, <code>edge://extensions</code> or <code>opera://extensions</code> in the address bar.</li>
+        <li>Turn on <b>Developer mode</b>.</li>
+        <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
+        <li>Open a new tab. The welcome wizard helps you pick a language, a look and bring your sites over.</li>
+      </ol>
+      <p class="update-note"><b>Updating:</b> when a new version comes out, Moja Karta tells you. Unzip the new package into the same folder, replacing the files, and click ⟳ next to Moja Karta on the extensions page. Your tiles and settings stay.</p>
+      <aside>
+        <h3>Firefox</h3>
+        <p>Type <code>about:debugging#/runtime/this-firefox</code>, click <b>Load Temporary Add-on…</b> and choose the downloaded .zip file. It stays loaded until you close Firefox.</p>
+        <h3>Opera</h3>
+        <p>Opera doesn't let extensions replace the new tab, so Moja Karta opens when the browser starts and from its toolbar icon.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block privacy" id="privacy">
+    <h2>Privacy</h2>
+    <p>Moja Karta doesn't collect or send any data about you. Your tiles, settings and notes stay in your browser – and in your Google account if you turn on sync or Drive backup. No ads, no analytics, no tracking.</p>
+    <p><a href="privacy.html">Full privacy policy</a></p>
+  </section>
+
+  <section class="block" id="support">
+    <h2>Support</h2>
+    <div class="support">
+      <div class="text">
+        <p>Moja Karta is free and will stay free. If you find it useful, you can buy the author a coffee – any amount, one-off.</p>
+        <a class="button" href="https://buycoffee.to/wsparcie-1">Buy a coffee on buycoffee.to</a>
+        <p class="small">Found a bug or have an idea? Open an <a href="https://github.com/adi82bdg/moja-karta/issues">issue on GitHub</a>.</p>
+      </div>
+      <img class="qr" src="../img/wsparcie-qr.png" alt="QR code for buycoffee.to/wsparcie-1" width="176" height="176">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 adi82bdg</span>
+  <a href="privacy.html">Privacy policy</a>
+  <a href="https://github.com/adi82bdg/moja-karta">GitHub</a>
+  <a href="../" class="right" hreflang="pl" lang="pl">Wersja polska</a>
+</footer>
+
+<script>
+  const API = 'https://api.github.com/repos/adi82bdg/moja-karta/releases';
+  fetch(API + '/latest').then(r => r.ok ? r.json() : null)
+    .then(r => { if (r && r.tag_name) document.getElementById('ver').textContent = 'Version ' + r.tag_name.replace(/^v/, '') + '. '; })
+    .catch(() => {});
+  fetch(API + '?per_page=100').then(r => r.ok ? r.json() : null).then(list => {
+    if (!Array.isArray(list)) return;
+    const n = list.reduce((s, rel) => s + (rel.assets || []).filter(a => /\.zip$/i.test(a.name)).reduce((t, a) => t + (a.download_count || 0), 0), 0);
+    if (!n) return;
+    document.getElementById('dl').textContent = 'Downloaded ' + n.toLocaleString('en-GB') + (n === 1 ? ' time. ' : ' times. ');
+  }).catch(() => {});
+</script>
+</body>
+</html>

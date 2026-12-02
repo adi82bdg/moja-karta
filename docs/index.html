@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moja Karta – strona startowa z kafelkami dla Chrome, Edge, Opery i Firefoksa</title>
+<meta name="description" content="Darmowa nowa karta z kafelkami ulubionych stron: grupy, foldery, logo w wysokiej jakości, pogoda, notatki, kursy walut i kopia na Google Drive. Bez reklam.">
+<link rel="icon" href="img/ikona.png">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar" aria-label="Sekcje strony">
+  <a href="#" class="here">Moja Karta</a>
+  <a href="#wyglad">Wygląd</a>
+  <a href="#funkcje">Funkcje</a>
+  <a href="#instalacja">Instalacja</a>
+  <a href="#wsparcie">Wsparcie</a>
+  <a href="en/" class="lang" hreflang="en" lang="en">English</a>
+</nav>
+
+<main>
+  <header class="hero">
+    <h1>Moja Karta</h1>
+    <p class="date">Nowa karta z kafelkami ulubionych stron. Darmowa i bez reklam.</p>
+
+    <div class="dials" aria-label="Pobierz Moją Kartę">
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-chrome.zip" style="--c:#6ea4ff">
+        <span class="name">Chrome</span><span class="thumb"><span class="glyph" aria-hidden="true">C</span><span class="get">Pobierz .zip</span></span></a>
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-edge.zip" style="--c:#43c6b4">
+        <span class="name">Edge</span><span class="thumb"><span class="glyph" aria-hidden="true">E</span><span class="get">Pobierz .zip</span></span></a>
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-opera.zip" style="--c:#ff6b6b">
+        <span class="name">Opera</span><span class="thumb"><span class="glyph" aria-hidden="true">O</span><span class="get">Pobierz .zip</span></span></a>
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-firefox.zip" style="--c:#ff9a4d">
+        <span class="name">Firefox</span><span class="thumb"><span class="glyph" aria-hidden="true">F</span><span class="get">Pobierz .zip</span></span></a>
+      <a class="dial" href="https://github.com/adi82bdg/moja-karta">
+        <span class="name">Kod źródłowy</span><span class="thumb"><span class="glyph" aria-hidden="true">{ }</span><span class="get">GitHub</span></span></a>
+    </div>
+    <p class="note"><span id="ver"></span><span id="dl"></span>Instalacja zajmuje minutę – <a href="#instalacja">instrukcja niżej</a>. Wszystkie wersje: <a href="https://github.com/adi82bdg/moja-karta/releases">wydania na GitHubie</a>.</p>
+  </header>
+
+  <section class="block" id="wyglad">
+    <h2>Tak wygląda</h2>
+    <p class="intro">Dwa układy do wyboru: nowoczesny z dużymi kafelkami albo klasyczny z nazwami nad kafelkami i deskami w tle – dobrze znany osobom, które używały FVD Speed Dial.</p>
+    <div class="shots">
+      <figure><img src="img/start.jpg" alt="Moja Karta w układzie nowoczesnym: zegar, wyszukiwarka i kafelki stron w grupach" width="1280" height="800" loading="lazy">
+        <figcaption>Układ nowoczesny z grupami, zegarem i wyszukiwarką.</figcaption></figure>
+      <div class="side">
+        <figure><img src="img/klasyczny.jpg" alt="Układ klasyczny: nazwy nad kafelkami, cienkie ramki, ciemne deski" width="1280" height="800" loading="lazy">
+          <figcaption>Układ klasyczny.</figcaption></figure>
+        <figure><img src="img/widzety.jpg" alt="Pogoda z prognozą godzinową, kursy walut i odliczanie do dat" width="1280" height="786" loading="lazy">
+          <figcaption>Pogoda, kursy walut i odliczanie.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="funkcje">
+    <h2>Co potrafi</h2>
+    <p class="intro">Wszystko jest za darmo. Każdą funkcję włączysz albo wyłączysz w ustawieniach.</p>
+    <div class="features">
+      <div>
+        <h3>Kafelki i porządek</h3>
+        <ul>
+          <li><b>Grupy i foldery</b> – folder powstaje po przeciągnięciu kafelka na kafelek.</li>
+          <li><b>Przeciąganie linków</b> z innej karty, zakładek albo pulpitu.</li>
+          <li><b>Kosz</b> – usunięte kafelki wracają przez 30 dni.</li>
+          <li><b>Import</b> z zakładek, z FVD Speed Dial i z kopii.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Wygląd</h3>
+        <ul>
+          <li><b>Logo w wysokiej jakości</b>, podgląd strony albo własny obraz.</li>
+          <li><b>Tła</b>: gradient, zdjęcie, tapeta dnia, osobne tło dla każdej grupy.</li>
+          <li><b>Animowane tło</b>: śnieg, gwiazdy, deszcz, świetliki.</li>
+          <li><b>Gotowe motywy</b> i efekty po najechaniu na kafelek.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Widżety</h3>
+        <ul>
+          <li><b>Pogoda</b> z ostrzeżeniem o deszczu.</li>
+          <li><b>Notatnik i lista zadań</b> w panelu bocznym.</li>
+          <li><b>Kursy walut NBP</b> i cena złota.</li>
+          <li><b>Odliczanie</b> do urlopu, urodzin i świąt.</li>
+          <li><b>Wiadomości RSS</b> i liczniki powiadomień.</li>
+          <li><b>Mój serwer</b>: stan serwera NAS, kontenery Dockera i pobieranie – <a href="https://github.com/adi82bdg/moja-karta/tree/main/serwer#readme">serwer domowy</a>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Twoje dane</h3>
+        <ul>
+          <li><b>Synchronizacja</b> przez konto Google w przeglądarce.</li>
+          <li><b>Kopie zapasowe</b> w Pobranych albo na Google Drive.</li>
+          <li><b>PIN</b> do prywatnych grup i kafelki incognito.</li>
+          <li><b>Po polsku i po angielsku</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="instalacja">
+    <h2>Instalacja</h2>
+    <p class="intro">Dopóki Moja Karta nie trafi do sklepów z dodatkami, instaluje się ją z pobranego pliku.</p>
+    <div class="steps">
+      <ol>
+        <li>Pobierz plik dla swojej przeglądarki (kafelki na górze strony) i rozpakuj go do folderu, np. <code>Dokumenty\MojaKarta</code>.</li>
+        <li>Wpisz w pasku adresu <code>chrome://extensions</code>, <code>edge://extensions</code> albo <code>opera://extensions</code>.</li>
+        <li>Włącz <b>Tryb dewelopera</b>.</li>
+        <li>Kliknij <b>Załaduj rozpakowane</b> i wskaż rozpakowany folder.</li>
+        <li>Otwórz nową kartę. Kreator powitalny pomoże wybrać język, wygląd i przenieść strony.</li>
+      </ol>
+      <p class="update-note"><b>Aktualizacja:</b> gdy wyjdzie nowa wersja, Moja Karta sama o tym powie. Rozpakuj nową paczkę do tego samego folderu, zastępując pliki, i kliknij ⟳ przy Mojej Karcie na stronie rozszerzeń. Kafelki i ustawienia zostaną.</p>
+      <aside>
+        <h3>Firefox</h3>
+        <p>Wpisz <code>about:debugging#/runtime/this-firefox</code>, kliknij <b>Załaduj tymczasowy dodatek…</b> i wskaż pobrany plik .zip. Tak wczytany dodatek działa do zamknięcia Firefoksa.</p>
+        <h3>Opera</h3>
+        <p>Opera nie pozwala dodatkom zmienić nowej karty, dlatego Moja Karta otwiera się przy starcie przeglądarki i z ikony na pasku.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block privacy" id="prywatnosc">
+    <h2>Prywatność</h2>
+    <p>Moja Karta nie zbiera i nie wysyła danych o Tobie. Kafelki, ustawienia i notatki zostają w Twojej przeglądarce, a z synchronizacją lub kopią na Dysku – na Twoim koncie Google. Nie ma reklam, analityki ani śledzenia.</p>
+    <p><a href="polityka-prywatnosci.html">Pełna polityka prywatności</a></p>
+  </section>
+
+  <section class="block" id="wsparcie">
+    <h2>Wsparcie</h2>
+    <div class="support">
+      <div class="text">
+        <p>Moja Karta jest darmowa i taka zostanie. Jeśli Ci się przydaje, możesz postawić autorowi kawę – dowolną kwotą, jednorazowo.</p>
+        <a class="button" href="https://buycoffee.to/wsparcie-1">Postaw kawę na buycoffee.to</a>
+        <p class="small">Błąd albo pomysł? Napisz w <a href="https://github.com/adi82bdg/moja-karta/issues">zgłoszeniach na GitHubie</a>.</p>
+      </div>
+      <img class="qr" src="img/wsparcie-qr.png" alt="Kod QR do wpłaty na buycoffee.to/wsparcie-1" width="176" height="176">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 adi82bdg</span>
+  <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+  <a href="https://github.com/adi82bdg/moja-karta">GitHub</a>
+  <a href="en/" class="right" hreflang="en" lang="en">English version</a>
+</footer>
+
+<script>
+  // numer najnowszej wersji i licznik pobrań z GitHuba (bez nich strona też działa)
+  const API = 'https://api.github.com/repos/adi82bdg/moja-karta/releases';
+  fetch(API + '/latest').then(r => r.ok ? r.json() : null)
+    .then(r => { if (r && r.tag_name) document.getElementById('ver').textContent = 'Wersja ' + r.tag_name.replace(/^v/, '') + '. '; })
+    .catch(() => {});
+  fetch(API + '?per_page=100').then(r => r.ok ? r.json() : null).then(list => {
+    if (!Array.isArray(list)) return;
+    const n = list.reduce((s, rel) => s + (rel.assets || []).filter(a => /\.zip$/i.test(a.name)).reduce((t, a) => t + (a.download_count || 0), 0), 0);
+    if (!n) return;
+    const word = n === 1 ? 'raz' : 'razy';
+    document.getElementById('dl').textContent = 'Pobrano ' + n.toLocaleString('pl-PL') + ' ' + word + '. ';
+  }).catch(() => {});
+</script>
+</body>
+</html>

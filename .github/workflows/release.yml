@@ -1,0 +1,60 @@
+name: Paczki dla przeglądarek
+
+# Po opublikowaniu wydania (Release) buduje paczki .zip dla Chrome, Edge, Opery
+# i Firefoksa i dołącza je do wydania. Ręczne uruchomienie (Run workflow)
+# dołącza paczki do podanego wydania – a gdy pole zostanie puste, do najnowszego.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag wydania (puste = najnowsze wydanie)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Zbuduj paczki
+        run: python narzedzia/zbuduj-wersje.py
+
+      - name: Kopie bez numeru wersji (stałe linki do pobrania)
+        run: |
+          cd wersje
+          for b in chrome edge opera firefox; do cp moja-karta-$b-*.zip moja-karta-$b.zip; done
+          ls -l
+
+      - name: Sprawdź zgodność tagu z wersją w manifest.json
+        if: github.event_name == 'release'
+        run: |
+          V=$(python -c "import json;print(json.load(open('manifest.json'))['version'])")
+          T="${GITHUB_REF_NAME#v}"
+          if [ "$V" != "$T" ]; then echo "::warning::Tag $GITHUB_REF_NAME, a manifest.json ma wersję $V"; fi
+
+      - name: Dołącz paczki do wydania
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "release" ]; then TAG="$GITHUB_REF_NAME"
+          elif [ -n "$INPUT_TAG" ]; then TAG="$INPUT_TAG"
+          else TAG=$(gh release view --json tagName -q .tagName); fi
+          echo "Wydanie: $TAG"
+          gh release upload "$TAG" wersje/*.zip --clobber
+
+      - name: Artefakt do pobrania
+        uses: actions/upload-artifact@v5
+        with:
+          name: moja-karta-paczki
+          path: wersje/*.zip

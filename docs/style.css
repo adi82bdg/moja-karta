@@ -1,0 +1,127 @@
+/* Moja Karta – strona projektu. Deski, ramki i kafelki jak w układzie klasycznym dodatku. */
+:root {
+  --wood: #2b1e15;
+  --seam: #1f150e;
+  --ink: #efe6d8;
+  --dim: #b9a892;
+  --accent: #4f8cff;
+  --frame: rgba(239, 230, 216, .5);
+  --line: rgba(239, 230, 216, .14);
+  --measure: 66ch;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+body {
+  margin: 0;
+  font: 400 17px/1.6 "Onest", system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--wood);
+  /* deski: spoiny co 220 px, słoje drewna, delikatne cieniowanie */
+  background-image:
+    repeating-linear-gradient(90deg, var(--seam) 0 2px, transparent 2px 220px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .10) 0 1px, transparent 1px 7px, rgba(255, 255, 255, .025) 7px 8px, transparent 8px 19px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .14) 0 38px, transparent 38px 71px, rgba(0, 0, 0, .08) 71px 113px, transparent 113px 220px),
+    linear-gradient(180deg, rgba(0, 0, 0, .15), rgba(0, 0, 0, .45));
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); text-decoration-color: rgba(239, 230, 216, .4); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* górny pasek – jak zakładki grup w dodatku */
+.bar { display: flex; align-items: center; gap: 6px; padding: 14px 20px; flex-wrap: wrap; }
+.bar a { font-size: 14px; text-decoration: none; padding: 4px 12px; border-radius: 6px; background: rgba(239, 230, 216, .10); color: var(--ink); }
+.bar a:hover { background: rgba(239, 230, 216, .2); }
+.bar a.here { background: #5a8f3c; }
+.bar .lang { margin-left: auto; background: transparent; border: 1px solid var(--line); }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; }
+
+/* nagłówek w miejscu zegara */
+.hero { text-align: center; padding: 56px 0 30px; }
+.hero h1 { margin: 0; font-weight: 300; font-size: clamp(56px, 11vw, 112px); line-height: 1; letter-spacing: -.02em; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
+.hero .date { margin: 14px auto 0; max-width: 40ch; color: var(--dim); font-size: 19px; }
+
+/* kafelki do pobrania – nazwa nad kafelkiem, cienka jasna ramka */
+.dials { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; max-width: 980px; margin: 34px auto 0; }
+.dial { text-decoration: none; color: var(--ink); display: block; }
+.dial .name { display: block; text-align: center; font-size: 14px; font-weight: 600; margin-bottom: 6px; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.dial .thumb {
+  aspect-ratio: 16 / 10; border: 1px solid var(--frame); padding: 3px; background-clip: content-box;
+  background-color: rgba(0, 0, 0, .28); display: grid; place-items: center; position: relative;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.dial .glyph { font-size: 44px; font-weight: 800; line-height: 1; color: var(--c, var(--ink)); }
+.dial .get { position: absolute; left: 3px; right: 3px; bottom: 3px; padding: 5px 0; text-align: center; font-size: 12.5px; background: rgba(0, 0, 0, .45); color: var(--ink); }
+.dial:hover .thumb, .dial:focus-visible .thumb { transform: translateY(-3px); border-color: var(--ink); }
+.dial:focus-visible { outline: none; }
+.dial:focus-visible .thumb { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hero .note { margin: 22px auto 0; color: var(--dim); font-size: 14.5px; max-width: 60ch; }
+.hero .note a { color: var(--dim); }
+
+/* sekcje */
+section.block { padding: 64px 0 8px; }
+section.block > h2 { font-size: 30px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; }
+section.block > p.intro { color: var(--dim); margin: 0 0 28px; max-width: var(--measure); }
+
+.shots { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+.shots figure { margin: 0; }
+.shots img { border: 1px solid var(--frame); padding: 3px; background: rgba(0, 0, 0, .3); }
+.shots figcaption { font-size: 14px; color: var(--dim); margin-top: 8px; }
+.shots .side { display: grid; gap: 18px; align-content: start; }
+
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.features h3 { font-size: 17px; font-weight: 600; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.features ul { list-style: none; margin: 0; padding: 0; }
+.features li { font-size: 15px; color: var(--dim); margin: 0 0 8px; line-height: 1.45; }
+.features li b { color: var(--ink); font-weight: 600; }
+
+.steps { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+.steps ol { margin: 0; padding-left: 1.3em; max-width: var(--measure); }
+.steps li { margin: 0 0 12px; padding-left: 4px; }
+.steps li::marker { color: var(--accent); font-weight: 700; }
+.steps code { font-size: .9em; background: rgba(0, 0, 0, .35); padding: 1px 6px; border-radius: 4px; }
+.steps aside { border-left: 2px solid var(--line); padding-left: 22px; color: var(--dim); font-size: 15.5px; }
+.steps aside h3 { color: var(--ink); font-size: 17px; margin: 0 0 6px; }
+.steps aside p { margin: 0 0 12px; }
+
+.privacy p { max-width: var(--measure); }
+
+.support { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+.support .text { flex: 1 1 360px; max-width: var(--measure); }
+.support .qr { background: #fff; padding: 10px; width: 176px; image-rendering: pixelated; }
+.button { display: inline-block; margin-top: 8px; padding: 11px 20px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { filter: brightness(1.1); }
+
+footer { max-width: 1080px; margin: 40px auto 0; padding: 22px 24px 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+footer a { color: var(--dim); }
+footer .right { margin-left: auto; }
+
+/* polityka prywatności – tekst do czytania */
+.doc { max-width: 760px; margin: 0 auto; padding: 30px 24px 40px; }
+.doc h1 { font-size: 40px; font-weight: 600; margin: 10px 0 4px; line-height: 1.15; }
+.doc .meta { color: var(--dim); font-size: 14.5px; margin: 0 0 26px; }
+.doc h2 { font-size: 21px; font-weight: 600; margin: 34px 0 8px; }
+.doc li { margin: 0 0 6px; }
+.doc p, .doc ul { max-width: var(--measure); }
+.doc code { font-size: .9em; background: rgba(0, 0, 0, .35); padding: 1px 6px; border-radius: 4px; }
+
+@media (max-width: 900px) {
+  .dials { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps, .shots { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .dials { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .features { grid-template-columns: 1fr; }
+  .hero { padding-top: 34px; }
+}
+.support .small { color: var(--dim); font-size: 14.5px; margin-top: 16px; }
+section.block > p.intro.after { margin: 14px 0 0; font-size: 14.5px; }
+.steps .update-note { margin: 18px 0 0; color: var(--dim); font-size: 15.5px; max-width: var(--measure); }
+.steps .update-note b { color: var(--ink); }
