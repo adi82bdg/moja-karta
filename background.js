@@ -32,6 +32,8 @@ chrome.storage.onChanged.addListener((ch, area) => {
 });
 
 chrome.runtime.onInstalled.addListener(() => {
+  // po instalacji lub aktualizacji zapomnij numer zapamiętany przez poprzednią wersję i sprawdź od nowa
+  chrome.storage.local.remove('update').then(() => checkUpdate(false)).catch(() => {});
   setupAlarms();
   buildMenus();
   chrome.alarms.create('gmail', { periodInMinutes: 5, delayInMinutes: 0.1 });
@@ -521,8 +523,8 @@ async function fetchImageData(url, max = 640) {
   return `data:${out.type};base64,` + toB64(new Uint8Array(await out.arrayBuffer()));
 }
 
-// Galeria logo użytkowników FVD Speed Dial (to samo źródło co „Custom Preview” w starym dodatku)
-async function fvdGallery(url) {
+// Publiczna galeria logo stron (everhelper.pro)
+async function logoGallery(url) {
   let host;
   try { host = new URL(url).hostname.toLowerCase(); } catch { return []; }
   const bare = host.replace(/^www\./, '');
@@ -538,7 +540,7 @@ async function fvdGallery(url) {
 }
 
 async function findSiteImages(url) {
-  const galleryP = fvdGallery(url); // równolegle ze skanowaniem strony
+  const galleryP = logoGallery(url); // równolegle ze skanowaniem strony
   const out = [];
   const add = (src, kind, base, prio) => {
     if (!src) return;
@@ -592,7 +594,7 @@ async function findSiteImages(url) {
   } catch {}
   add('/apple-touch-icon.png', tr('Ikona'), origin, 5);
   add(`https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(origin)}&size=256`, tr('Ikona (Google)'), origin, 6);
-  (await galleryP).forEach(src => out.push({ src, kind: tr('Galeria FVD'), prio: 0 }));
+  (await galleryP).forEach(src => out.push({ src, kind: tr('Galeria logo'), prio: 0 }));
   const seen = new Set();
   return out.filter(x => !seen.has(x.src) && seen.add(x.src))
     .sort((a, b) => a.prio - b.prio).slice(0, 24);

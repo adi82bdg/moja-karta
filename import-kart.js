@@ -1,8 +1,8 @@
-// Import z FVD Speed Dial: plik eksportu (JSON z „db.dials” i „db.groups”) → grupy Mojej Karty.
-// Logo z galerii FVD (thumb_url) trafiają do imageSrc – Moja Karta pobierze je sama po imporcie.
+// Import z pliku eksportu innej strony startowej z kafelkami (JSON z „db.dials” i „db.groups”) → grupy Mojej Karty.
+// Logo z galerii (thumb_url) trafiają do imageSrc – Moja Karta pobierze je sama po imporcie.
 import { uid, makeTile, hostOf } from './storage.js';
 
-// FVD potrafi zapisać polskie znaki jako „krzaki” (UTF-8 odczytane jako Windows-1250) – naprawa
+// Taki eksport potrafi zapisać polskie znaki jako „krzaki” (UTF-8 odczytane jako Windows-1250) – naprawa
 const CP1250 = (() => {
   const dec = new TextDecoder('windows-1250');
   const map = new Map();
@@ -36,13 +36,13 @@ function shortTitle(title, url) {
   return cap;
 }
 
-export function isFvdExport(json) {
+export function isDialExport(json) {
   const db = json?.db || json;
   return Array.isArray(db?.dials) && Array.isArray(db?.groups);
 }
 
 // zwraca { groups, tiles } – grupy w formacie Mojej Karty
-export function fvdToGroups(json) {
+export function dialToGroups(json) {
   const db = json.db || json;
   const groups = [...db.groups].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
   const out = [];
@@ -74,7 +74,7 @@ export function fvdToGroups(json) {
     }
     if (!tiles.length) continue;
     count += tiles.length;
-    out.push({ id: uid(), name: fixMojibake(g.name || '') || 'FVD', locked: false, tiles });
+    out.push({ id: uid(), name: fixMojibake(g.name || '') || 'Import', locked: false, tiles });
   }
   return { groups: out, tiles: count };
 }

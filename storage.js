@@ -7,12 +7,12 @@ export const uid = () =>
 export const DEFAULT_SETTINGS = {
   columns: 6,
   tileSize: 'm',          // s | m | l
-  layout: 'modern',       // modern | classic (jak FVD)
+  layout: 'modern',       // modern | classic | dashboard
   tileStyle: 'color',     // color | glass | clear
   iconStyle: 'clear',     // clear | box
   iconSize: 0,            // % szerokości kafelka; 0 = automatycznie
   frame: 'normal',        // obramowanie: normal | soft | none
-  tileBgAlpha: 0,         // tło kafelka w %: 0 = przezroczyste (jak FVD)
+  tileBgAlpha: 0,         // tło kafelka w %: 0 = przezroczyste
   showTitles: true,
   showAddTile: true,      // kafelek „+ Dodaj”
   showRecent: true,       // zakładka „Ostatnio zamknięte”
@@ -20,7 +20,8 @@ export const DEFAULT_SETTINGS = {
   readOnly: false,        // tryb tylko do odczytu (blokada edycji)
   rssOn: true,            // przycisk wiadomości (RSS)
   showPad: true,          // przycisk notatnika i zadań
-  showNas: false,         // przycisk „Mój serwer” (serwer domowy w Dockerze)
+  showNas: false,
+  accent: null,           // kolor akcentu (null = niebieski)         // przycisk „Mój serwer” (serwer domowy w Dockerze)
   ratesOn: false,         // kursy walut NBP
   rates: ['EUR', 'USD', 'CHF'],
   ratesGold: false,       // cena złota NBP
@@ -72,7 +73,11 @@ export const GRADIENTS = [
   'linear-gradient(135deg,#134e5e 0%,#71b280 100%)',
   'linear-gradient(135deg,#ee9ca7 0%,#ffdde1 100%)',
   'linear-gradient(135deg,#a1c4fd 0%,#c2e9fb 100%)',
-  'linear-gradient(135deg,#f6d365 0%,#fda085 100%)'
+  'linear-gradient(135deg,#f6d365 0%,#fda085 100%)',
+  // homelab: siatka, kropki, dym
+  'linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(ellipse at 50% -10%,#1c2a3f 0%,#0b0f17 65%) #0b0f17',
+  'radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px) 0 0/20px 20px,radial-gradient(ellipse at 30% 0%,#1d2233 0%,#0c0e15 70%) #0c0e15',
+  'radial-gradient(ellipse 60% 40% at 20% 100%,rgba(46,196,196,.22),transparent 70%),radial-gradient(ellipse 50% 35% at 85% 95%,rgba(79,140,255,.2),transparent 70%),radial-gradient(ellipse 70% 30% at 50% 110%,rgba(164,99,242,.18),transparent 70%),linear-gradient(180deg,#0d1018 0%,#121826 100%) #0d1018'
 ];
 
 export const ENGINES = {
@@ -135,7 +140,7 @@ export function normalizeData(d) {
     g.tiles = normItems(g.tiles, 0);
   });
   d.settings = { ...DEFAULT_SETTINGS, ...(d.settings || {}) };
-  // jednorazowo: ramka jak w FVD – przezroczysty środek
+  // jednorazowo: ramka klasyczna – przezroczysty środek
   if (!d.settings.frameV2) { d.settings.tileBgAlpha = 0; d.settings.frame = 'normal'; d.settings.frameV2 = true; }
   d.updatedAt ||= 0;
   d.pad = { notes: '', todos: [], ...(d.pad || {}) };

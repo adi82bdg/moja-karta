@@ -45,11 +45,14 @@
   <li>Bing (www.bing.com) – the photo of the day as a background;</li>
   <li>Gmail (mail.google.com) – the number of unread emails, read in the user's browser;</li>
   <li>GitHub (api.github.com) – the latest version number of the extension, checked twice a day (can be turned off under “About”; store versions don't check).</li>
+  <li>jsDelivr (cdn.jsdelivr.net) – service icons from the open dashboard-icons project, fetched only when searching for an icon or when a tile uses one.</li>
 </ul>
 <p>These services operate under their own privacy policies.</p>
 
 <h2>Home server (optional)</h2>
 <p>If the user connects their own home server (the “My server” widget), Moja Karta connects only to the address the user entered – usually a server in their home – to show its status, containers, services and downloads. The address and access key are stored on that computer only: they don't sync and aren't included in backups. The author has no access to this data.</p>
+<h2>Home services on the Dashboard (optional)</h2>
+<p>In the Dashboard layout the user can add widgets for their own services (e.g. qBittorrent, Synology, Jellyfin, Plex, AdGuard Home, Pi-hole, Home Assistant, Proxmox). Moja Karta then connects directly to the address the user entered. The address, login, password and API key are stored in this browser only: they don't sync, aren't included in backups and aren't sent anywhere other than that service. The author has no access to this data.</p>
 
 <h2>Google Drive backup (optional)</h2>
 <p>If the user clicks “Connect to Google Drive”, Moja Karta signs in to their Google Drive with the <code>drive.file</code> permission, which gives access only to files created by the extension (the “Moja Karta – kopie” folder). Backups go straight from the browser to the user's Drive – the author has no access to them. The sign-in token is kept only in the browser's session memory. The connection can be ended at any time with the “Disconnect” button.</p>

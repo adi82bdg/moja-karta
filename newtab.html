@@ -32,6 +32,7 @@
     <div class="top-right">
       <button id="btn-lock" class="icon-btn" title="Zablokuj grupy z PIN-em" hidden>🔓</button>
       <div id="rates" class="rates" hidden></div>
+      <button id="btn-dash-edit" class="icon-btn" title="Edytuj pulpit" hidden>✏️</button>
       <button id="btn-nas" class="icon-btn" title="Mój serwer" hidden>🖥<span id="nas-count" class="news-count nas-count" hidden></span></button>
       <button id="btn-pad" class="icon-btn" title="Notatnik i zadania" hidden>📝<span id="pad-count" class="news-count pad-count" hidden></span></button>
       <button id="btn-news" class="icon-btn" title="Wiadomości (RSS)" hidden>📰<span id="news-count" class="news-count" hidden></span></button>
@@ -153,12 +154,17 @@
           <button type="button" id="f-img-load" class="icon-btn mini" title="Wczytaj obraz z adresu">⬇</button>
           <button type="button" id="f-image-pick" class="icon-btn mini" title="Obraz z dysku">📁</button>
           <button type="button" id="f-img-gallery" class="icon-btn mini" title="Szukaj logo ponownie">🔍</button>
+          <button type="button" id="f-svc-icon" class="icon-btn mini" title="Ikony usług (Jellyfin, Plex, Proxmox…)">🧩</button>
           <select id="f-img-fit" class="mini-select" title="Dopasowanie">
             <option value="contain">Zmieść</option>
             <option value="cover">Wypełnij</option>
           </select>
           <button type="button" id="f-image-clear" class="icon-btn mini" title="Usuń obraz">✕</button>
           <input id="f-image-file" type="file" accept="image/*" hidden>
+        </div>
+        <div id="f-svc-box" class="f-svc-box" hidden>
+          <input id="f-svc-q" type="text" placeholder="Szukaj ikony usługi, np. jellyfin, plex, synology…" autocomplete="off">
+          <div id="f-svc-results" class="icon-results"></div>
         </div>
         <div id="f-image-preview" hidden></div>
       </div>
@@ -250,6 +256,34 @@
   </div>
 
   <!-- Kopie na Google Drive -->
+  <div id="integ-modal" class="modal" hidden>
+    <form class="dialog integ-dialog" id="integ-form" autocomplete="off">
+      <h2 id="integ-title">qBittorrent</h2>
+      <p id="integ-hint" class="hint"></p>
+      <div id="integ-fields"></div>
+      <div id="integ-status" class="integ-status" role="status"></div>
+      <p class="hint integ-privacy">Adres i klucz zostają tylko na tym komputerze – nie synchronizują się i nie trafiają do kopii zapasowych.</p>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>Anuluj</button>
+        <button type="button" id="integ-test" class="btn">Sprawdź połączenie</button>
+        <button type="submit" class="btn primary">Zapisz</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="dashwiz-modal" class="modal" hidden>
+    <form class="dialog dashwiz-dialog" id="dashwiz-form">
+      <h2>🪄 Ułóż pulpit</h2>
+      <p class="hint">Moja Karta sama podzieli strony tej grupy na sekcje według kategorii i wstawi wybrane widżety.</p>
+      <p id="dashwiz-replace" class="hint warn" hidden>Obecny układ pulpitu tej grupy zostanie zastąpiony – po zmianie możesz kliknąć „Cofnij”.</p>
+      <div id="dashwiz-body" class="dashwiz"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>Anuluj</button>
+        <button type="submit" class="btn primary">Ułóż pulpit</button>
+      </div>
+    </form>
+  </div>
+
   <div id="drive-modal" class="modal" hidden>
     <div class="dialog wide">
       <h2>☁️ Kopie na Google Drive</h2>
@@ -262,7 +296,7 @@
   <!-- Kreator pierwszego uruchomienia -->
   <div id="wizard" class="wizard" hidden>
     <div class="wiz-card">
-      <div class="wiz-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
+      <div class="wiz-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4" class="wiz-dash-only"></span></div>
       <section class="wiz-step" data-step="1">
         <div class="wiz-hello">👋</div>
         <h2>Witaj w Mojej Karcie!</h2>
@@ -280,6 +314,7 @@
         <div class="wiz-choices wiz-layout">
           <button type="button" class="wiz-choice" data-layout="modern"><b>✨ Nowoczesny</b><small>Duże kafelki z logo, nazwy pod spodem</small></button>
           <button type="button" class="wiz-choice" data-layout="classic"><b>🗂️ Klasyczny</b><small>Nazwy nad kafelkami, ramki, podglądy stron, ciemne deski</small></button>
+          <button type="button" class="wiz-choice" data-layout="dashboard"><b>🧩 Pulpit</b><small>Sekcje, widżety i usługi domowe – jak panel serwera</small></button>
         </div>
         <div class="wiz-label">Motyw</div>
         <div id="wiz-themes" class="theme-presets wiz-themes"></div>
@@ -290,12 +325,17 @@
         <div class="wiz-options">
           <button type="button" class="wiz-option" data-src="keep"><span>⭐</span><div><b>Zacznij od przykładowych</b><small>Kilka popularnych stron – resztę dodasz prawym przyciskiem myszy albo przeciągając link</small></div></button>
           <button type="button" class="wiz-option" data-src="bookmarks"><span>🔖</span><div><b>Z zakładek przeglądarki</b><small>Wybrany folder zakładek stanie się grupą kafelków</small></div></button>
-          <button type="button" class="wiz-option" data-src="fvd"><span>📥</span><div><b>Z FVD Speed Dial</b><small>Plik eksportu z FVD – grupy, kafelki i logo</small></div></button>
+          <button type="button" class="wiz-option" data-src="dialimp"><span>📥</span><div><b>Z innej strony startowej</b><small>Plik eksportu (.json) z innego dodatku z kafelkami – grupy, kafelki i logo</small></div></button>
           <button type="button" class="wiz-option" data-src="backup"><span>♻️</span><div><b>Z kopii Mojej Karty</b><small>Plik moja-karta-….json z innego komputera</small></div></button>
           <button type="button" class="wiz-option" data-src="drive"><span>☁️</span><div><b>Z Google Drive</b><small>Najnowsza kopia z Twojego Dysku Google</small></div></button>
         </div>
         <input id="wiz-file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
         <p id="wiz-msg" class="wiz-msg"></p>
+      </section>
+      <section class="wiz-step" data-step="4" hidden>
+        <h2>Twój pulpit</h2>
+        <p class="wiz-lead">Moja Karta podzieli strony na sekcje według kategorii i wstawi wybrane widżety. Wszystko zmienisz potem w trybie edycji ✏️.</p>
+        <div id="wiz-dash" class="dashwiz"></div>
       </section>
       <div class="wiz-actions">
         <button type="button" id="wiz-skip" class="btn ghost">Pomiń</button>
@@ -568,7 +608,7 @@
               <div class="set-row">
                 <div class="set-text"><div class="set-name">Układ strony</div><div class="set-desc">Klasyczny: nazwy nad kafelkami, ramki, podglądy stron, ciemne deski</div></div>
                 <div class="set-ctl"><select id="s-layout">
-                  <option value="modern">✨ Nowoczesny</option><option value="classic">🗂️ Klasyczny</option>
+                  <option value="modern">✨ Nowoczesny</option><option value="classic">🗂️ Klasyczny</option><option value="dashboard">🧩 Pulpit (dashboard)</option>
                 </select></div>
               </div>
               <div class="set-row">
@@ -576,6 +616,10 @@
                 <div class="set-ctl"><select id="s-theme">
                   <option value="dark">🌙 Ciemny</option><option value="light">☀️ Jasny</option>
                 </select></div>
+              </div>
+              <div class="set-row">
+                <div class="set-text"><div class="set-name">Kolor akcentu</div><div class="set-desc">Przyciski, zaznaczenia, paski w widżetach</div></div>
+                <div class="set-ctl accent-picks" id="s-accent"></div>
               </div>
               <div class="set-row">
                 <div class="set-text"><div class="set-name">Zegar i data</div></div>
@@ -836,9 +880,9 @@
                 <div class="set-ctl"><button type="button" id="s-bookmarks" class="btn">Importuj…</button></div>
               </div>
               <div class="set-row">
-                <div class="set-text"><div class="set-name">FVD Speed Dial</div><div class="set-desc">Wczytaj plik eksportu z FVD – grupy i kafelki dojdą do obecnych, razem z logo z galerii FVD</div></div>
-                <div class="set-ctl"><button type="button" id="s-fvd" class="btn">Importuj…</button>
-                  <input id="s-fvd-file" type="file" accept=".json,.txt,application/json,text/plain" hidden></div>
+                <div class="set-text"><div class="set-name">Import z innej strony startowej</div><div class="set-desc">Wczytaj plik eksportu (.json) z innego dodatku z kafelkami – grupy i kafelki dojdą do obecnych, razem z logo</div></div>
+                <div class="set-ctl"><button type="button" id="s-dialimp" class="btn">Importuj…</button>
+                  <input id="s-dialimp-file" type="file" accept=".json,.txt,application/json,text/plain" hidden></div>
               </div>
               <div class="set-row">
                 <div class="set-text"><div class="set-name">Duplikaty</div><div class="set-desc">Znajdź te same strony w różnych grupach i folderach</div></div>
@@ -1012,6 +1056,17 @@
   </div>
 
   <div id="toast" hidden></div>
+  <div id="dash-bar" class="dash-bar" hidden>
+    <span class="dash-bar-text" title="Przeciągnij element w dowolne miejsce, rozmiar zmienisz za róg ◢">✏️ <b>Edycja</b></span>
+    <span class="dash-cols" title="Liczba kolumn siatki"><button type="button" id="dash-cols-minus" class="icon-btn mini">−</button><b id="dash-cols">12</b><button type="button" id="dash-cols-plus" class="icon-btn mini">+</button><small>kolumn</small></span>
+    <button type="button" id="dash-add-widget" class="btn">+ Widżet</button>
+    <button type="button" id="dash-add-sec" class="btn">+ Sekcja</button>
+    <button type="button" id="dash-wiz" class="btn" title="Ułóż pulpit automatycznie według kategorii stron">🪄 Ułóż</button>
+    <button type="button" id="dash-save" class="btn" title="Zapamiętaj obecny układ, żeby móc do niego wrócić">💾 Zapisz układ</button>
+    <button type="button" id="dash-restore" class="btn">↩ Przywróć</button>
+    <button type="button" id="dash-cancel" class="btn ghost" title="Cofnij zmiany z tej edycji">Anuluj</button>
+    <button type="button" id="dash-done" class="btn primary">Gotowe</button>
+  </div>
   <div id="update-bar" role="status" hidden>
     <span>✨ <span id="update-bar-text"></span></span>
     <a id="update-bar-get" class="btn primary" href="#" target="_blank" rel="noopener">Pobierz</a>

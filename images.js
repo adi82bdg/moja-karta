@@ -1,5 +1,5 @@
 import { t as tr } from './i18n.js';
-// Wspólne funkcje: wyszukiwanie logo (galeria FVD + strona) i pobieranie obrazów.
+// Wspólne funkcje: wyszukiwanie logo (galeria logo + strona) i pobieranie obrazów.
 // Działa zarówno na stronie nowej karty, jak i w tle.
 
 export async function fetchT(url, ms = 6000, opts = {}) {
@@ -20,7 +20,7 @@ export function toB64(bytes) {
   return btoa(bin);
 }
 
-async function fvdGallery(url) {
+async function logoGallery(url) {
   let host;
   try { host = new URL(url).hostname.toLowerCase(); } catch { return []; }
   const bare = host.replace(/^www\./, '');
@@ -36,7 +36,7 @@ async function fvdGallery(url) {
 }
 
 export async function findSiteImages(url) {
-  const galleryP = fvdGallery(url); // równolegle ze skanowaniem strony
+  const galleryP = logoGallery(url); // równolegle ze skanowaniem strony
   const out = [];
   const add = (src, kind, base, prio) => {
     if (!src) return;

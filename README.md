@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/wersja-1.0.0-4f8cff?style=for-the-badge" alt="wersja 1.0.0">
+  <img src="https://img.shields.io/badge/wersja-1.1.0-4f8cff?style=for-the-badge" alt="wersja 1.1.0">
   <img src="https://img.shields.io/badge/Chrome-gotowe-34a853?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome">
   <img src="https://img.shields.io/badge/Edge-gotowe-0078d7?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Edge">
   <img src="https://img.shields.io/badge/Opera-gotowe-ff1b2d?style=for-the-badge&logo=opera&logoColor=white" alt="Opera">
@@ -75,12 +75,14 @@
 ### 🎨 Wygląd
 | | |
 |---|---|
-| 🪵 **Dwa układy** | nowoczesny albo klasyczny (nazwa nad kafelkiem, cienkie ramki, deski) |
+| 🪵 **Trzy układy** | nowoczesny, klasyczny (nazwa nad kafelkiem, cienkie ramki, deski) albo **Pulpit** – każdy kafelek i widżet osobno powiększasz, przesuwasz i grupujesz w sekcje; kilka pulpitów w jednej grupie |
+| 🧱 **Pulpit domowego serwera** | widżety usług: qBittorrent, Synology, Jellyfin, Emby, Plex, AdGuard Home, Pi-hole, Home Assistant, Uptime Kuma, Proxmox, Sonarr, Radarr, Immich, Nextcloud i własna usługa – z różnymi widokami (plakaty, lista, statystyki, wykresy) |
 | 🖼️ **Logo w wysokiej jakości** | automatyczne wyszukiwanie logo strony, podgląd strony albo własny obraz |
 | 🌄 **Tła** | gradient, kolor, własne zdjęcie, zmieniające się zdjęcia, tapeta dnia; osobne tło dla każdej grupy, kadrowanie |
 | ❄️ **Animowane tło** | śnieg, gwiazdy, deszcz, świetliki |
 | ✨ **Efekty kafelków** | uniesienie, powiększenie, podświetlenie albo efekt 3D za kursorem |
-| 🎭 **Motywy** | Deski, Noc, Szkło, Minimal jasny, Tapeta dnia, Kolorowy |
+| 🎭 **Motywy** | Deski, Noc, Szkło, Minimal jasny, Tapeta dnia, Kolorowy, Homelab; do tego własny kolor akcentu |
+| 🧩 **Ikony usług** | wyszukiwarka ikon (dashboard-icons) w edycji kafelka |
 
 ### 🧩 Widżety
 | | |
@@ -108,7 +110,7 @@
 | ☁️ **Synchronizacja** | przez konto Google w Chrome (opcjonalnie) |
 | 💾 **Kopie zapasowe** | automatyczne do folderu Pobrane, eksport i import z pliku, import z zakładek |
 | ☁️ **Google Drive** | kopie na Twoim Dysku Google, dostępne z każdego komputera ([konfiguracja](narzedzia/GOOGLE-DRIVE.md)) |
-| 📥 **Import z FVD Speed Dial** | grupy, kafelki i logo z pliku eksportu FVD |
+| 📥 **Import z innej strony startowej** | grupy, kafelki i logo z pliku eksportu (.json) innego dodatku z kafelkami |
 | 👋 **Kreator powitalny** | język, wygląd i import stron w trzech krokach przy pierwszym uruchomieniu |
 
 ---
@@ -163,12 +165,12 @@ Powstaje folder `wersje/` z plikami:
 
 | Paczka | Przeglądarka |
 |---|---|
-| `moja-karta-chrome-1.0.0.zip` | Google Chrome, Chrome Web Store |
-| `moja-karta-edge-1.0.0.zip` | Microsoft Edge |
-| `moja-karta-opera-1.0.0.zip` | Opera |
-| `moja-karta-firefox-1.0.0.zip` | Mozilla Firefox 140+ |
+| `moja-karta-chrome-1.1.0.zip` | Google Chrome, Chrome Web Store |
+| `moja-karta-edge-1.1.0.zip` | Microsoft Edge |
+| `moja-karta-opera-1.1.0.zip` | Opera |
+| `moja-karta-firefox-1.1.0.zip` | Mozilla Firefox 140+ |
 
-**Automatycznie:** po opublikowaniu wydania (*Releases → Draft a new release*, tag np. `v1.0.0`) GitHub Actions sam zbuduje paczki i dołączy je do wydania – także w wersji bez numeru (`moja-karta-chrome.zip` itd.), na którą wskazują stałe linki ze [strony projektu](https://adi82bdg.github.io/moja-karta/):
+**Automatycznie:** po opublikowaniu wydania (*Releases → Draft a new release*, tag np. `v1.1.0`) GitHub Actions sam zbuduje paczki i dołączy je do wydania – także w wersji bez numeru (`moja-karta-chrome.zip` itd.), na którą wskazują stałe linki ze [strony projektu](https://adi82bdg.github.io/moja-karta/):
 
 ```
 https://github.com/adi82bdg/moja-karta/releases/latest/download/moja-karta-chrome.zip
@@ -207,6 +209,8 @@ Ręcznie: *Actions → Paczki dla przeglądarek → Run workflow* – paczki tra
 | Google Drive | kopie zapasowe – tylko po połączeniu przez użytkownika, dostęp wyłącznie do własnego folderu dodatku |
 | Gmail | liczba nieprzeczytanych maili |
 | GitHub (api.github.com) | numer najnowszej wersji – dwa razy dziennie, można wyłączyć |
+| jsDelivr (cdn.jsdelivr.net) | ikony usług z projektu dashboard-icons – tylko gdy szukasz ikony lub jej używasz |
+| Twoje usługi domowe (np. Jellyfin, qBittorrent, Synology) | tylko te, które sam dodasz na Pulpicie – adres, login i klucz API zostają w tej przeglądarce (nie są synchronizowane ani dodawane do kopii) |
 | Twój serwer domowy | tylko gdy go podłączysz – połączenie wyłącznie między przeglądarką a Twoim serwerem w domu |
 
 ---
@@ -222,7 +226,7 @@ moja-karta/
 ├── background.js     działanie w tle: menu, liczniki, podglądy, monitoring, kopie
 ├── storage.js        zapis danych i synchronizacja
 ├── i18n.js           języki: wykrywanie, tłumaczenie tekstów
-├── fvd.js            import z FVD Speed Dial
+├── import-kart.js    import z pliku eksportu innej strony startowej
 ├── drive.js          kopia na Google Drive
 ├── drive-config.js   identyfikator klienta Google (patrz narzedzia/GOOGLE-DRIVE.md)
 ├── i18n-en.js        słownik angielski

@@ -45,11 +45,14 @@
   <li>Bing (www.bing.com) – zdjęcie dnia jako tło;</li>
   <li>Gmail (mail.google.com) – liczba nieprzeczytanych wiadomości, odczytywana w przeglądarce użytkownika;</li>
   <li>GitHub (api.github.com) – numer najnowszej wersji dodatku, sprawdzany dwa razy dziennie (można wyłączyć w ustawieniach „O dodatku”; wersje ze sklepów nie sprawdzają).</li>
+  <li>jsDelivr (cdn.jsdelivr.net) – ikony usług z otwartego projektu dashboard-icons, pobierane tylko przy wyszukiwaniu ikony lub gdy kafelek jej używa.</li>
 </ul>
 <p>Te usługi działają według własnych polityk prywatności.</p>
 
 <h2>Serwer domowy (opcjonalnie)</h2>
 <p>Jeśli użytkownik podłączy własny serwer domowy (widżet „Mój serwer”), Moja Karta łączy się wyłącznie z adresem podanym przez użytkownika – zwykle serwerem w jego domu – żeby pokazać jego stan, kontenery, usługi i pobieranie. Adres i klucz dostępu są zapisane tylko na tym komputerze: nie synchronizują się i nie trafiają do kopii zapasowych. Autor nie ma dostępu do tych danych.</p>
+<h2>Usługi domowe na Pulpicie (opcjonalnie)</h2>
+<p>W układzie Pulpit użytkownik może dodać widżety własnych usług (np. qBittorrent, Synology, Jellyfin, Plex, AdGuard Home, Pi-hole, Home Assistant, Proxmox). Moja Karta łączy się wtedy bezpośrednio z adresem podanym przez użytkownika. Adres, login, hasło i klucz API są zapisane tylko w tej przeglądarce: nie synchronizują się, nie trafiają do kopii zapasowych i nie są nigdzie wysyłane poza tę usługę. Autor nie ma dostępu do tych danych.</p>
 
 <h2>Kopia na Google Drive (opcjonalnie)</h2>
 <p>Jeśli użytkownik kliknie „Połącz z Google Drive”, Moja Karta loguje się do jego Dysku Google z uprawnieniem <code>drive.file</code>, które daje dostęp wyłącznie do plików utworzonych przez dodatek (folder „Moja Karta – kopie”). Kopie trafiają bezpośrednio z przeglądarki na Dysk użytkownika – autor nie ma do nich dostępu. Token logowania jest przechowywany tylko w pamięci sesji przeglądarki. Połączenie można w każdej chwili zakończyć przyciskiem „Rozłącz”.</p>
